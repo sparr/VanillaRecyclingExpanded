@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Loaded only when Biotech is not active (loadFolders.xml) -->
+<Patch>
+	<!-- HaulToBase is defined by Biotech -->
+	<Operation Class="PatchOperationAttributeRemove">
+		<xpath>/Defs/WorkGiverDef[defName="VRecyclingE_HaulToCompactor" or defName="VRecyclingE_HaulToAlloySplitter"]</xpath>
+		<attribute>ParentName</attribute>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/WorkGiverDef[defName="VRecyclingE_HaulToCompactor" or defName="VRecyclingE_HaulToAlloySplitter"]</xpath>
+		<value>
+			<workType>Hauling</workType>
+			<verb>haul to</verb>
+			<gerund>hauling to</gerund>
+			<requiredCapacities>
+				<li>Manipulation</li>
+			</requiredCapacities>
+			<priorityInType>90</priorityInType>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="VRecyclingE_GarbageCompactor" or defName="VRecyclingE_AlloypackSplitter"]/designationCategory</xpath>
+		<value>
+			<designationCategory>Production</designationCategory>
+		</value>
+	</Operation>
+	<!-- Dissolution comps destroy their parent on spawn without Biotech -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[defName="VRecyclingE_Trash"]/comps/li[@Class="CompProperties_Dissolution"]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[defName="VRecyclingE_Trash"]/comps/li[compClass="CompDissolutionEffect_Goodwill"]</xpath>
+	</Operation>
+</Patch>
