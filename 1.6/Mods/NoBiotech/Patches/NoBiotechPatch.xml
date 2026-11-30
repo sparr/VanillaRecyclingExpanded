@@ -31,4 +31,32 @@
 	<Operation Class="PatchOperationRemove">
 		<xpath>/Defs/ThingDef[defName="VRecyclingE_Trash"]/comps/li[compClass="CompDissolutionEffect_Goodwill"]</xpath>
 	</Operation>
+	<!-- Pollution pumps destroy themselves on spawn without Biotech -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[defName="VRecyclingE_LargePollutionPump" or defName="VRecyclingE_PollutionFastPump"]</xpath>
+	</Operation>
+	<!-- Wastepack is defined by Biotech -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/RecipeDef[defName="VRecyclingE_Recycle_WastepackIntoChempack" or defName="VRecyclingE_Recycle_WastepackIntoToxpack"]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[defName="VRecyclingE_RecyclingWorkbench" or defName="VRecyclingE_ElectricRecyclingWorkbench"]/recipes/li[.="VRecyclingE_Recycle_WastepackIntoChempack" or .="VRecyclingE_Recycle_WastepackIntoToxpack"]</xpath>
+	</Operation>
+	<!-- The other packs come only from wastepacks, so the benches have nothing to process -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[defName="VRecyclingE_RecyclingWorkbench" or defName="VRecyclingE_ElectricRecyclingWorkbench"]/designationCategory</xpath>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="VRecyclingE_WasteCrate"]/designationCategory</xpath>
+		<value>
+			<designationCategory>Furniture</designationCategory>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[defName="VRecyclingE_WasteCrate"]/building/*/filter/thingDefs/li[.="Wastepack"]</xpath>
+	</Operation>
+	<!-- WastepackAtomizer_Operating is defined by Biotech -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[defName="VRecyclingE_AlloypackSplitter"]/building/wastepackAtomizerOperationEffecter</xpath>
+	</Operation>
 </Patch>
