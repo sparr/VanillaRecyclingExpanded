@@ -25,7 +25,8 @@ namespace VanillaRecyclingExpanded
         public static void MakeWallsFartInAVeryVeryConvolutedWay(Thing hitThing)
 
         {
-            if(hitThing?.Stuff?.stuffProps?.soundImpactBullet == InternalDefOf.VRecyclingE_MeleeHit_TrashBrick && hitThing.Map!=null)
+            // Tox gas is a Biotech system; without Biotech the gas grid refuses it and logs an error
+            if(ModsConfig.BiotechActive && hitThing?.Stuff?.stuffProps?.soundImpactBullet == InternalDefOf.VRecyclingE_MeleeHit_TrashBrick && hitThing.Map!=null)
             {
                 IntVec3 cell = IntVec3.Zero;
                 if (hitThing.def.passability != Traversability.Impassable)

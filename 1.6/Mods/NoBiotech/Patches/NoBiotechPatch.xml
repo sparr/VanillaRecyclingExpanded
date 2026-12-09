@@ -59,4 +59,14 @@
 	<Operation Class="PatchOperationRemove">
 		<xpath>/Defs/ThingDef[defName="VRecyclingE_AlloypackSplitter"]/building/wastepackAtomizerOperationEffecter</xpath>
 	</Operation>
+	<!-- Tox gas needs Biotech: the gas grid refuses it and logs an error -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[defName="VRecyclingE_TrashBrick"]/comps/li[@Class="CompProperties_GasOnDamage"]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="VRecyclingE_TrashBrick"]/description</xpath>
+		<value>
+			<description>A stack of solid bricks, created by compressing non-toxic trash into a brick form. The surface is heat-sealed for safe transport. Trashbricks are a durable building material for constructing walls and structures. Trashbricks do not deteriorate.</description>
+		</value>
+	</Operation>
 </Patch>
